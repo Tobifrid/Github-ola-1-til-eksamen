@@ -1,5 +1,5 @@
 # =====================================================================
-# OLA 1 – Opgave 2: Korrelation og simpel lineær regression (RETTET: landsdele og overfitting-tjek)
+# OLA 1 – Opgave 2: Korrelation og simpel lineær regression
 # =====================================================================
 # Opgave 2 bygger på de rensede boligdata fra opgave 1 (boliger).
 # source() kører hele "OLA 1 opgave 1.R" først, så boliger findes, før opgave 2 starter.
@@ -147,7 +147,7 @@ sammenligning <- data.frame(
   justeret_R2 = c(summary(model_areal)$adj.r.squared, summary(model_landsdel)$adj.r.squared, summary(model_postnr)$adj.r.squared)
 )
 sammenligning |> mutate(across(c(R2, justeret_R2), ~ round(.x, 3)))
-# Skriv tallene her, når du har kørt det: R2 og justeret R2 for landsdel og postnummer.
+# landsdel: R2 0,490, justeret næsten ens (10 dummies). postnummer: R2 0,704, justeret 0,684 (681 dummies).
 
 # 2) Train/test: hvor godt rammer modellen boliger, den IKKE har set?
 # Data deles tilfældigt: 80 % bruges til at lave modellen (træning), 20 % til at teste den.
@@ -184,8 +184,8 @@ train_test
 # Sådan læses tabellen: Hvis postnummer-modellens fejl stiger meget mere fra træning til test end
 # landsdel-modellens, er det tegn på overfitting. Den model med lavest RMSE_test er den bedste til
 # at forudsige nye boliger, uanset hvilken der har højest R2.
-# Skriv tallene og konklusionen her, når du har kørt det.
-
+# RMSE træning/test (kr. pr. m²): boligareal 19.322/18.280, landsdel 13.957/13.210, postnummer 10.543/10.900.
+# Kun postnummer bliver dårligere på test (+3,4 %, lidt overfitting), men har stadig den laveste testfejl.
 
 # ---- Korrelationsmatrix: hænger de 5 x'er sammen med hinanden? ----
 korrelationsmatrix <- boliger |>
