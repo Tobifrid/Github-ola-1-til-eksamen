@@ -49,7 +49,7 @@ cor(boliger$boligareal_m2, boliger$pris, use = "complete.obs")                 #
 # =====================================================================
 # 5 simple regressioner med kvadratmeterprisen som y – én x ad gangen i et loop
 x_variable <- c("vaerelser", "grund_m2", "boligareal_m2", "maanedlig_udgift", "opfoert_aar")
-
+view(boliger)
 regressioner <- data.frame()                                                    # tom tabel, som fyldes i loopet
 for (x in x_variable) {                                                         # loop: variabel for variabel
   model <- lm(boliger$kvadratmeterpris ~ boliger[[x]])                           # kvadratmeterpris forklaret af én x
@@ -57,7 +57,7 @@ for (x in x_variable) {                                                         
     x_variabel = x,
     haeldning  = coef(model)[2],                                                 # hvor meget kvadratmeterprisen ændrer sig, når x stiger 1
     R2         = summary(model)$r.squared,                                       # forklaringsgrad
-    p_vaerdi   = summary(model)$coefficients[2, 4],                              # er hældningen signifikant?
+    p_vaerdi   = summary(model)$coefficients[2, 4],                              # er hældningen signifikant? p værdien er altid på række 2 kolonne 4
     row.names = NULL
   ))
 }

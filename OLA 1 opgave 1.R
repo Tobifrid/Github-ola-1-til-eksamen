@@ -4,26 +4,30 @@
 # Opgave 1 står for sig selv: den læser newhomes-data, renser dem og finder boligerne.
 # Opgave 2 bygger videre på den med source("OLA 1 opgave 1.R").
 
-library(tidyverse)   # indeholder readr (read_csv), dplyr (filter, mutate ...) og ggplot2
+library(tidyverse)  
 
 # ---- Læs data ----
 # col_character() = læs alt som tekst, så R ikke gætter forkert på tallene
 newhomes <- read_csv("newhomes.csv", col_types = cols(.default = col_character()))
-nrow(newhomes)
+dim(newhomes)
 # 11.900 rækker
+# 14 kolonner
 head(newhomes, 3)
+colnames(newhomes)
+newhomes$liggetid
 # alt er tekst fra hjemmesiden, fx pris = "3.200.000 kr.", kvm = "126 m²" og vaer = "3 Vær."
 
 # ---- NA-værdier og dubletter ----
-colSums(is.na(newhomes))                                                         # antal NA i hver kolonne
+colSums(is.na(newhomes))# antal NA i hver kolonne
 # 200 rækker er helt tomme (ingen bolig_id)
-sum(duplicated(newhomes$bolig_id[!is.na(newhomes$bolig_id)]))                    # samme bolig flere gange
+sum(duplicated(newhomes$bolig_id[!is.na(newhomes$bolig_id)]))# samme bolig flere gange
 # 361 dubletter: samme bolig er hentet flere gange
 sum(newhomes$liggetid == "-", na.rm = TRUE)
 # 82 boliger har "-" som liggetid, altså ingen liggetid på hjemmesiden
 
 # ---- Rens data: lav tekst om til tal ----
 # gsub("[^0-9]", "", x) fjerner alt, der ikke er tal: "3.200.000 kr." -> "3200000"
+# kunne have brugt str_extract
 # grepl() tjekker, at teksten er det, vi forventer. Ellers bliver værdien NA, fordi nogle
 # boliger har fået oplysningerne i den forkerte kolonne (se opgave 1.3)
 boliger <- newhomes |>
